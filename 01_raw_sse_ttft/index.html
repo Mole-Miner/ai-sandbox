@@ -4,10 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
     <script src="./app.js" async defer type="module"></script>
 </head>
 <body>
-    <h1>01</h1>
-    <ul id="log"></ul>
+    <header class="app__controls">
+        <input id="prompt" type="text" readonly value="Explain what ingredients make up Tom Ford Ombre Leather Reserve perfume in 150 words." >
+
+         <select id="provider">
+            <option value="groq">Groq (Llama 3.3 70B)</option>
+            <option value="gemini">Gemini 2.5 Flash</option>
+        </select>
+
+        <div>
+            <button id="sendBtn">Stream</button>
+            <button id="cancelBtn" disabled>Cancel</button>
+        </div>
+    </header>
+
+    <main class="app__metrics">
+        <p id="metrics">Status: Idle | TTFT: - | Avg ITL: - | Chunks: 0</p>
+        <pre id="output"></pre>
+    </main>
 </body>
 </html>
